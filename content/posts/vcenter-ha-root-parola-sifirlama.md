@@ -1,5 +1,5 @@
 ---
-title: vCenter HA ortamında root parolası sıfırlama
+title: vCenter HA Ortamında root Parolası Sıfırlama
 date: 2026-12-22T15:58:00
 draft: true
 tags:
@@ -9,17 +9,19 @@ slug: vcenter-ha-root-parola-sifirlama
 ---
 vCenter HA ortamında root parolasını sıfırladım ve işlemi Active, Passive ve Witness node’larında ayrı ayrı yaptım. Bu yazıda adımları ve karşıma çıkan “out of sync” uyarısını anlatıyorum.
 
-**Önemli:** Broadcom’a göre vCHA açıkken parola değişikliği [Active node’da yapılır ve diğer node’lara kopyalanır](https://knowledge.broadcom.com/external/article/421099/how-to-change-the-vcenter-server-root-pa.html). Passive node’da sıfırlama denemek [kimlik doğrulama hatasına yol açabilir](https://knowledge.broadcom.com/external/article/399040/authentication-fails-after-resetting-the.html). Aşağıdaki, benim izlediğim yoldur; resmi öneri değildir.
+**Önemli:** Broadcom’a göre vCHA açıkken parola değişikliği [Active node’da yapılır ve diğer node’lara kopyalanır](https://knowledge.broadcom.com/external/article/421099/how-to-change-the-vcenter-server-root-pa.html). Şeklinde bir uyarıda bulunuyor; bu şekilde yapmama rağmen passive node üzerinde parola değişikliğinin gerçekleşmediğini gözlemledim. Bu nedenle sıralı olarak tüm node'larda resetleme işlemini gerçekleştirdi.
 
-## Başlangıç durumu
+Bir diğer alternatif olarak da HA yapılandırmasını remove yapıp tek node üzrinde parola sıfırlama sonrası tekrar HA kurulumu da yapabilirdik. Benim yaptığım biraz deneysel bir çalışmaydı, bu nedenle **++uyguladığım yöntemi önermiyorum.++**
 
-**Configure > Settings > vCenter HA** ekranında mod **Enabled**, durum **Healthy** ve üç node da **Up** olmalı.
+## Başlangıç
+
+**Configure &gt; Settings &gt; vCenter HA** ekranında mod **Enabled**, durum **Healthy** ve üç node da **Up** olmalı.
 
 ![vCenter HA: Enabled, Healthy](/images/vcenter-ha-root-parola-sifirlama/vcenter-ha-root-parola-sifirlama-1.png)
 
-## 1. Maintenance Mode’a alma
+## 1. Maintenance Mode
 
-İşleme başlamadan önce otomatik failover’ı kapattım.
+İşleme başlamadan önce otomatik failover’ı kapattım. Aksi takdirde aktif node'u restart ettiğimizde failover tetiklenirdi.
 
 1. vCenter HA ekranında **Edit**’e tıklayın.
 2. **Maintenance Mode**’u seçip **OK** deyin.
@@ -35,7 +37,7 @@ Bu modda replikasyon sürer, otomatik failover yapılmaz; manuel failover hâlâ
 
 Parolayı Broadcom KB’sindeki GRUB yöntemiyle, Active, Passive ve Witness node’larının her birinde ayrı ayrı sıfırladım.
 
-Başlamadan önce yedek veya snapshot almanız önerilir. Her node için adımlar:
+Tüm node'larda sırasıyla aşağıdaki işlemleri yapıyoruz. 
 
 1. Node’u yeniden başlatın ve Photon OS açılış ekranında **e** tuşuna basın.
 2. `linux` ile başlayan satırın sonuna `rw init=/bin/bash` ekleyip **F10** ile devam edin.
@@ -52,10 +54,14 @@ reboot -f
 
 Ayrıntılar için: [Broadcom KB 322247](https://knowledge.broadcom.com/external/article/322247/resetting-root-password-in-vcenter-serve.html).
 
-## 3. “Appliance configuration is out of sync” uyarısı
+++Önemli: Yukarıda da belirttiğim gibi ilk olarak active node üstünde bu işlemi yaptım ve cluster'ın sync olmasını bekledim ancak sync görünmesine rağmen parola değişikliği diğer node'lara yansımadı. Bu nedenle tüm node'larda parola sıfırlama işlemini sırasıyla yaptım.++
 
-Parola işleminden sonra durum **Degraded** oldu ve bu uyarı çıktı. Node’ların üçü de **Up** görünmeye devam etti.
+## 3. “Appliance configuration is out of sync”
+
+Parola sıfırlama işleminden sonra durum **Degraded** oldu ve bu uyarı çıktı. Node’ların üçü de **Up** görünmeye devam etti.
 
 ![Degraded durumu ve out of sync uyarısı](/images/vcenter-ha-root-parola-sifirlama/vcenter-ha-root-parola-sifirlama-4.png)
 
-Cluster’a biraz zaman tanıyınca HA durumu normale döndü. Durum **Healthy** olduktan sonra **Edit > Enable vCenter HA** ile HA’yı tekrar etkinleştirin.
+Cluster’a sync için biraz zaman tanıyınca HA durumu normale döndü. Durum **Healthy** olduktan sonra manuel failover'ı test ettim ve bir sorun göremedim.
+
+ **Edit &gt; Enable vCenter HA** ile HA’yı tekrar etkinleştirin.
