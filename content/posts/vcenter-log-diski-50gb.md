@@ -1,7 +1,7 @@
 ---
-title: "vCenter 8.0 U3h güncellemesi: log diskini 50 GB’a büyütmek"
+title: vCenter 8.0 U3h Güncellemesi ve 50 GB Log Diski Uyarısı
 date: 2026-12-22T16:15:00
-draft: true
+draft: false
 tags:
   - VMware
   - vCenter
