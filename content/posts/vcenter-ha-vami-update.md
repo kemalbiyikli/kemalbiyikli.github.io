@@ -1,5 +1,5 @@
 ---
-title: vCenter HA Ortamında VAMI ile Nasıl Update Yapılır?
+title: vCenter HA Ortamında VAMI ile Update Nasıl Yapılır?
 date: 2026-12-22T17:00:00
 draft: false
 tags:
@@ -16,7 +16,7 @@ HA kaldırılmadan önce yapılan update **precheck** işleminde aşağıdaki gi
 
 ## 1. Mevcut yapılandırmayı not edin.
 
-vCenter nesnesinde **Configure \> vCenter HA** altında durumun sağlıklı olduğunu kontrol edilir.
+vCenter nesnesinde **Configure &gt; vCenter HA** altında durumun sağlıklı olduğunu kontrol edilir.
 
 ![vCenter HA durumu](/images/vcenter-ha-vami-update/vcenter-ha-vami-update-2.png)
 
@@ -32,20 +32,20 @@ HA'yı tekrar kurarken gerekecek bilgileri kaydedilir
 
 ![Remove vCenter HA](/images/vcenter-ha-vami-update/vcenter-ha-vami-update-3.png)
 
-Active node'daki HA için önceden oluşturulmuş olan ikinci ağ kartı silinmez.
+Active node'daki HA için önceden oluşturulmuş olan ikinci ağ kartı silinmez. Update sonrasında bu interface HA yapılandırmasında tekrar kullanılacaktır.
 
-İşlem bitince sayfada **Set Up vCenter HA** butonu görünür.
+Remove vCenter HA işlemi bitince sayfada **Set Up vCenter HA** butonu görünür.
 
 ![vCenter HA kaldırıldı](/images/vcenter-ha-vami-update/vcenter-ha-vami-update-4.png)
 
 ## 3. Staging ve Snapshot
 
 - Update öncesinde VAMI üzerinden **stage** işlemini başlatın.
-- Stage tamamlandığında vCenter VM'inin Memory’siz snapshot'ını alın. 
+- Stage tamamlandığında vCenter VM'inin Memory’siz snapshot'ını alın.
 
 ## 4. Patch'i uygulayın
 
-VAMI \> **Update** altında sürümü seçip **Stage and Install** deyin. HA kaldırıldığı için ön kontrol hatası artık çıkmaz, geriye aşağıdaki uyarılar kalır. **Lifecycle Manager** ile bir bağlayıcı durumunuz yoksa ve **Backup** da aldıysanız bu uyarıları dikkate almanıza gerek yok. Log partition uyarısı için de ne yapılması gerektiğine [vCenter 8.0 U3h Güncellemesi ve 50 GB Log Diski Uyarısı](/vcenter-log-diski-50gb/) yazısından ulaşabilirsiniz.
+VAMI &gt; **Update** altında sürümü seçip **Stage and Install** deyin. HA kaldırıldığı için ön kontrol hatası artık çıkmaz, geriye aşağıdaki uyarılar kalır. **Lifecycle Manager** ile bir bağlayıcı durumunuz yoksa ve **Backup** da aldıysanız bu uyarıları dikkate almanıza gerek yok. Log partition uyarısı için de ne yapılması gerektiğine [vCenter 8.0 U3h Güncellemesi ve 50 GB Log Diski Uyarısı](/vcenter-log-diski-50gb/) yazısından ulaşabilirsiniz.
 
 ![Ön kontrol uyarıları](/images/vcenter-ha-vami-update/vcenter-ha-vami-update-5.png)
 
