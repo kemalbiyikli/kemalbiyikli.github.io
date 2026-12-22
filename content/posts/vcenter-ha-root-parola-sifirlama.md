@@ -1,7 +1,7 @@
 ---
 title: vCenter HA Ortamında root Parolası Sıfırlama
 date: 2026-12-22T15:58:00
-draft: true
+draft: false
 tags:
   - VMware
   - vCenter
