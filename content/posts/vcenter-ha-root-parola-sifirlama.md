@@ -33,9 +33,24 @@ Bu modda replikasyon sürer, otomatik failover yapılmaz; manuel failover hâlâ
 
 ## 2. Node’larda root parolasını sıfırlama
 
-Parolayı Active, Passive ve Witness node’larının her birinde ayrı ayrı sıfırladım.
+Parolayı Broadcom KB’sindeki GRUB yöntemiyle, Active, Passive ve Witness node’larının her birinde ayrı ayrı sıfırladım.
 
-Sıfırlama yöntemleri için Broadcom’un [root parolasını değiştirme veya sıfırlama makalesine](https://knowledge.broadcom.com/external/article/322247/resetting-root-password-in-vcenter-serve.html) bakın. Başlamadan önce yedek veya snapshot almanız önerilir.
+Başlamadan önce yedek veya snapshot almanız önerilir. Her node için adımlar:
+
+1. Node’u yeniden başlatın ve Photon OS açılış ekranında **e** tuşuna basın.
+2. `linux` ile başlayan satırın sonuna `rw init=/bin/bash` ekleyip **F10** ile devam edin.
+3. Aşağıdaki komutları sırayla çalıştırın:
+
+```bash
+mount -o remount,rw /
+# Hesap kilitlendiyse (8.0 U2 ve sonrası):
+/usr/sbin/faillock --user root --reset
+passwd
+umount /
+reboot -f
+```
+
+Ayrıntılar için: [Broadcom KB 322247](https://knowledge.broadcom.com/external/article/322247/resetting-root-password-in-vcenter-serve.html).
 
 ## 3. “Appliance configuration is out of sync” uyarısı
 
@@ -43,4 +58,4 @@ Parola işleminden sonra durum **Degraded** oldu ve bu uyarı çıktı. Node’l
 
 ![Degraded durumu ve out of sync uyarısı](/images/vcenter-ha-root-parola-sifirlama/vcenter-ha-root-parola-sifirlama-4.png)
 
-HA’yı tekrar etkinleştirmeden önce durumun **Healthy**’ye dönmesini bekleyin. Ardından **Edit > Enable vCenter HA** seçin.
+Cluster’a biraz zaman tanıyınca HA durumu normale döndü. Durum **Healthy** olduktan sonra **Edit > Enable vCenter HA** ile HA’yı tekrar etkinleştirin.
