@@ -1,5 +1,5 @@
 ---
-title: Superdome Flex 280 Firmware ve I/O Service Pack Upgrade Süreci
+title: "HPE Superdome Flex 280 |\_Firmware & I/O Service Pack Upgrade"
 date: 2026-12-28T15:56:00
 draft: true
 tags: []
@@ -7,9 +7,9 @@ slug: superdome-flex-280-firmware-upgrade
 ---
 Yapay zeka çıktı mertlik bozuldu!
 
-Bir günümüz yok ki yeni bir güvenlik zaafiyeti ve ardından yeni bir patch çıkmasın. Artık insanların bu güncellemeleri daha sık takip ettiğini ve update işlemlerini daha düzenli yaptığını gözlemliyorum. Bu nedenle etrafımda da pek kullanıldığını görmediğim bu ürünün update prosedürü belki birilerinin işine yarar diye paylaşıyorum. 
+Bir günümüz yok ki yeni bir güvenlik zaafiyeti ve ardından yeni bir patch çıkmasın. Artık insanların bu güncellemeleri daha sık takip ettiğini ve upgrade işlemlerini daha düzenli yaptığını gözlemliyorum. Bu nedenle etrafımda da pek kullanıldığını görmediğim bu ürünün update prosedürü belki birilerinin işine yarar diye paylaşıyorum. 
 
-Superdome Flex 280 sunucularda firmware upgrade işleminin birden fazla yöntemi vardır. Kullandığım ve test ettiğim yöntemi aşağıda adım adım paylaşıyorum.
+Superdome Flex 280 sunucularda firmware upgrade işleminin eminim ki birden fazla yöntemi vardır. Kendi kullandığım ve test ettiğim yöntemi aşağıda adım adım paylaşıyorum.
 
 ## 1. Hazırlık
 
