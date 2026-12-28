@@ -1,6 +1,9 @@
 media:
   input: static/images
   output: /images
+settings:
+  content:
+    merge: true
 content:
   - name: home
     label: Ana Sayfa
@@ -39,6 +42,7 @@ content:
     label: Sayfalar
     type: collection
     path: content
+    subfolders: false
     filename: "{primary}.md"
     fields:
       - { name: title, label: Başlık, type: string }
