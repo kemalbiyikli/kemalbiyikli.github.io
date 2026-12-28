@@ -1,5 +1,5 @@
 ---
-title: vCenter Configuration Backup
+title: One Shot! | vCenter Configuration Backup
 date: 2026-12-28T15:00:00
 draft: false
 tags:
@@ -21,6 +21,12 @@ Uygulama varsayılan dizin olarak `/data` dizinini kullanmaktadır. Varsayılan 
 ![Rebex Tiny SFTP Server](/images/vcenter-configuration-backup/vcenter-configuration-backup-1.png)
 
 SFTP sunucusunu ayağa kaldırdıktan sonra vCenter'a VAMI arayüzünden bağlanıp Backup sekmesine geliyoruz. Bu ekranda **Backup Now** seçeneğini seçiyoruz. Configure butonu takvime bağlayacağımız işlemler için kullanılan bölümdür; tek seferlik backup alacağımız için buraya dokunmuyoruz. Açılan pencerede SFTP bilgilerini girdikten sonra backup'ını almak istediğimiz komponentleri işaretliyoruz ve Start butonuna bastığımızda backup işlemi başlıyor.
+
+Backup location: `sftp://192.168.120.11:22/data`
+
+User: `tester`
+
+Password: `password`
 
 ![Backup Now penceresi](/images/vcenter-configuration-backup/vcenter-configuration-backup-2.png)
 
