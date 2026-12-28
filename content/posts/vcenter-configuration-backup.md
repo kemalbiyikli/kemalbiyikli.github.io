@@ -26,6 +26,6 @@ SFTP sunucusunu ayağa kaldırdıktan sonra vCenter'a VAMI arayüzünden bağlan
 
 ![Backup devam ediyor](/images/vcenter-configuration-backup/vcenter-configuration-backup-3.png)
 
-Backup tamamlandıktan sonra, yeni ya da mevcut bir vCenter instance üzerinden geri dönülebilir bir backup'ımız oluyor.
+Backup tamamlandıktan sonra, vCenter installer'daki Restore seçeneğiyle yeni bir appliance deploy ederek geri dönebileceğimiz bir backup'ımız oluyor. Geri dönüşte encryption parolası gerekeceği için onu saklamayı unutmayın.
 
 ![Backup tamamlandı](/images/vcenter-configuration-backup/vcenter-configuration-backup-4.png)
