@@ -2,7 +2,9 @@
 title: "HPE Superdome Flex 280 |\_Firmware & I/O Service Pack Upgrade"
 date: 2026-12-28T15:56:00
 draft: true
-tags: []
+tags:
+  - HPE
+  - Firmware
 slug: superdome-flex-280-firmware-upgrade
 ---
 Yapay zeka çıktı mertlik bozuldu!
