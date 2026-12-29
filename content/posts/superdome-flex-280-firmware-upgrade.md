@@ -1,7 +1,7 @@
 ---
 title: "HPE Superdome Flex 280 |\_Firmware & I/O Service Pack Upgrade"
 date: 2026-12-28T15:56:00
-draft: true
+draft: false
 tags:
   - HPE
   - Firmware
